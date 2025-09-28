@@ -120,6 +120,38 @@ app.MapDelete("/api/events/{eventId}/lineup/{beerId}", (string eventId, string b
     return Results.NoContent();
 });
 
+// T094 minimal: GET /api/dashboard (returns all events split by closed vs draft)
+app.MapGet("/api/dashboard", () =>
+{
+    var all = InMemoryEvents.All();
+    var upcoming = all.Where(e => e.Status != "closed").Select(e => new { e.Id, e.Name, e.Status });
+    var past = all.Where(e => e.Status == "closed").Select(e => new { e.Id, e.Name, e.Status });
+    return Results.Ok(new { upcoming, past });
+});
+
+// T095 minimal: GET /api/discovery/public-events (treat all draft events as public for now)
+app.MapGet("/api/discovery/public-events", () =>
+{
+    var publicEvents = InMemoryEvents.All().Where(e => e.Status != "closed").Select(e => new { e.Id, e.Name });
+    return Results.Ok(new { events = publicEvents });
+});
+
+// T096 minimal: GET /api/admin/metrics/global (no auth -> 403 placeholder)
+app.MapGet("/api/admin/metrics/global", () => Results.StatusCode(StatusCodes.Status403Forbidden));
+
+// T097 minimal: GET /api/events/{eventId}/metrics (returns counts)
+app.MapGet("/api/events/{eventId}/metrics", (string eventId) =>
+{
+    if (!InMemoryEvents.TryGet(eventId, out var evt))
+    {
+        return Results.NotFound();
+    }
+    var ratings = evt.Ratings.Count;
+    var beers = evt.Beers.Count;
+    var avg = ratings == 0 ? 0 : evt.Ratings.Average(r => r.Score);
+    return Results.Ok(new { eventId = evt.Id, beers, ratings, averageScore = avg });
+});
+
 app.Run();
 
 // Supporting temporary types placed after top-level statements (allowed)
@@ -136,6 +168,7 @@ internal static class InMemoryEvents
     }
 
     public static bool TryGet(string id, out EventRecord evt) => Events.TryGetValue(id, out evt!);
+    public static IEnumerable<EventRecord> All() => Events.Values;
 
     public static BeerRecord AddBeer(string eventId, string name, string? externalId)
     {
