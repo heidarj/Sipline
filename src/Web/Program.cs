@@ -103,6 +103,23 @@ app.MapGet("/api/events/{eventId}/recap", (string eventId) =>
     return Results.Ok(new { eventId = evt.Id, status = evt.Status, beers = totalBeers, averageScore = avgScore });
 });
 
+// T093 minimal: DELETE /api/events/{eventId}/lineup/{beerId}
+app.MapDelete("/api/events/{eventId}/lineup/{beerId}", (string eventId, string beerId) =>
+{
+    if (!InMemoryEvents.TryGet(eventId, out var evt))
+    {
+        return Results.NotFound();
+    }
+    var beer = evt.Beers.FirstOrDefault(b => b.BeerId == beerId);
+    if (beer is null)
+    {
+        // Idempotent delete semantics
+        return Results.NoContent();
+    }
+    _ = evt.Beers.Remove(beer);
+    return Results.NoContent();
+});
+
 app.Run();
 
 // Supporting temporary types placed after top-level statements (allowed)
