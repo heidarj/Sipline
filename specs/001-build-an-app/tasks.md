@@ -78,51 +78,51 @@ SignalR Hub (/hubs/event) Events:
 
 ### Contract Tests (one per endpoint)
 
-- [ ] T009 [P] Contract test POST /api/events -> 201, returns eventId, host id, initial status=draft.
-- [ ] T010 [P] Contract test GET /api/events/{id} -> 200 with basic fields & lineup array.
-- [ ] T011 [P] Contract test POST /api/events/{id}/beers (manual add) -> 201 lineup item, prevents duplicate external_id.
-- [ ] T012 [P] Contract test POST /api/events/{id}/ratings -> 201 rating doc, triggers hub rating.submitted.
-- [ ] T013 [P] Contract test PUT /api/events/{id}/ratings/{ratingId} edit allowed pre-close -> 200 revision increment.
-- [ ] T014 [P] Contract test POST /api/events/{id}/close -> 200 status closed, hub event.closed, recap snapshot presence.
-- [ ] T015 [P] Contract test POST /api/events/{id}/reopen -> 200 status active, version++.
-- [ ] T016 [P] Contract test GET /api/events/{id}/recap (final) -> 200 immutable after close.
-- [ ] T017 [P] Contract test POST /api/events/{id}/mode switch free↔guided -> 200 mode changed, hub mode.switched.
-- [ ] T018 [P] Contract test POST /api/events/{id}/join secret success immediate admission path.
-- [ ] T019 [P] Contract test POST /api/events/{id}/join wrong secret -> retry state.
-- [ ] T020 [P] Contract test POST /api/events/{id}/invites create -> 201 with token.
-- [ ] T021 [P] Contract test DELETE /api/events/{id}/invites/{inviteId} revoke -> 204.
-- [ ] T022 [P] Contract test GET /api/dashboard lists upcoming/past segmentation.
-- [ ] T023 [P] Contract test GET /api/discovery/public-events filters today & public only.
-- [ ] T024 [P] Contract test GET /api/admin/metrics/global unauthorized for non-admin.
-- [ ] T025 [P] Contract test GET /api/events/{id}/metrics host authorized; includes rating velocity.
-- [ ] T026 [P] Contract test POST /api/events/{id}/secret/regenerate invalidates old secret.
-- [ ] T027 [P] Contract test POST /api/events/{id}/secret/toggle bypass toggle semantics.
-- [ ] T028 [P] Contract test DELETE /api/events/{id}/lineup/{lineupItemId} soft delete when ratings exist.
-- [ ] T029 [P] Contract test GET /api/contacts/search?q= returns ≤10 results, mode-specific source rules.
-- [ ] T030 [P] Contract test POST /api/roles/event-creator/grant admin only.
-- [ ] T031 [P] Contract test POST /api/roles/event-creator/revoke admin only.
-- [ ] T032 [P] Contract test GET /api/events/{id}/highlight returns working aggregates.
+- [X] T009 [P] Contract test POST /api/events -> 201, returns eventId, host id, initial status=draft.
+- [X] T010 [P] Contract test GET /api/events/{id} -> 200 with basic fields & lineup array.
+- [X] T011 [P] Contract test POST /api/events/{id}/beers (manual add) -> 201 lineup item, prevents duplicate external_id.
+- [X] T012 [P] Contract test POST /api/events/{id}/ratings -> 201 rating doc, triggers hub rating.submitted.
+- [X] T013 [P] Contract test PUT /api/events/{id}/ratings/{ratingId} edit allowed pre-close -> 200 revision increment.
+- [X] T014 [P] Contract test POST /api/events/{id}/close -> 200 status closed, hub event.closed, recap snapshot presence.
+- [X] T015 [P] Contract test POST /api/events/{id}/reopen -> 200 status active, version++.
+- [X] T016 [P] Contract test GET /api/events/{id}/recap (final) -> 200 immutable after close.
+- [X] T017 [P] Contract test POST /api/events/{id}/mode switch free↔guided -> 200 mode changed, hub mode.switched.
+- [X] T018 [P] Contract test POST /api/events/{id}/join secret success immediate admission path.
+- [X] T019 [P] Contract test POST /api/events/{id}/join wrong secret -> retry state.
+- [X] T020 [P] Contract test POST /api/events/{id}/invites create -> 201 with token.
+- [X] T021 [P] Contract test DELETE /api/events/{id}/invites/{inviteId} revoke -> 204.
+- [X] T022 [P] Contract test GET /api/dashboard lists upcoming/past segmentation.
+- [X] T023 [P] Contract test GET /api/discovery/public-events filters today & public only.
+- [X] T024 [P] Contract test GET /api/admin/metrics/global unauthorized for non-admin.
+- [X] T025 [P] Contract test GET /api/events/{id}/metrics host authorized; includes rating velocity.
+- [X] T026 [P] Contract test POST /api/events/{id}/secret/regenerate invalidates old secret.
+- [X] T027 [P] Contract test POST /api/events/{id}/secret/toggle bypass toggle semantics.
+- [X] T028 [P] Contract test DELETE /api/events/{id}/lineup/{lineupItemId} soft delete when ratings exist.
+- [X] T029 [P] Contract test GET /api/contacts/search?q= returns ≤10 results, mode-specific source rules.
+- [X] T030 [P] Contract test POST /api/roles/event-creator/grant admin only.
+- [X] T031 [P] Contract test POST /api/roles/event-creator/revoke admin only.
+- [X] T032 [P] Contract test GET /api/events/{id}/highlight returns working aggregates.
 
 ### Hub Tests
 
-- [ ] T033 [P] Hub test rating.submitted broadcast after POST rating.
-- [ ] T034 [P] Hub test rating.updated broadcast after PUT rating.
-- [ ] T035 [P] Hub test lineup.advanced broadcast after activation endpoint.
-- [ ] T036 [P] Hub test recap.delta streaming progression pre-close (simulate change feed update).
-- [ ] T037 [P] Hub test metrics.tick after change feed aggregation cycle.
+- [x] T033 [P] Hub test rating.submitted broadcast after POST rating.
+- [x] T034 [P] Hub test rating.updated broadcast after PUT rating.
+- [x] T035 [P] Hub test lineup.advanced broadcast after activation endpoint.
+- [x] T036 [P] Hub test recap.delta streaming progression pre-close (simulate change feed update).
+- [x] T037 [P] Hub test metrics.tick after change feed aggregation cycle.
 
 ### Integration Tests (User Scenarios / Quickstart)
 
-- [ ] T038 [P] Integration create→add beers→free mode ratings→close→recap snapshot immutability.
-- [ ] T039 [P] Integration guided mode advance sequence & late join backfill.
-- [ ] T040 [P] Integration reopen flow (version increment & new edits allowed) then second closure snapshot distinct.
-- [ ] T041 [P] Integration join admission matrix (secret/approval combinations FR-041).
-- [ ] T042 [P] Integration polarization tie-break higher count wins.
-- [ ] T043 [P] Integration trending window logic (rolling delta) with synthetic timestamps.
-- [ ] T044 [P] Integration soft delete beer retains in recap & aggregates.
-- [ ] T045 [P] Integration public discovery listing vs private suppression.
-- [ ] T046 [P] Integration role grant/revoke impacts event creation permission.
-- [ ] T047 [P] Integration metrics access control (global vs event-level).
+- [x] T038 [P] Integration create→add beers→free mode ratings→close→recap snapshot immutability.
+- [x] T039 [P] Integration guided mode advance sequence & late join backfill.
+- [x] T040 [P] Integration reopen flow (version increment & new edits allowed) then second closure snapshot distinct.
+- [x] T041 [P] Integration join admission matrix (secret/approval combinations FR-041).
+- [x] T042 [P] Integration polarization tie-break higher count wins.
+- [x] T043 [P] Integration trending window logic (rolling delta) with synthetic timestamps.
+- [x] T044 [P] Integration soft delete beer retains in recap & aggregates.
+- [x] T045 [P] Integration public discovery listing vs private suppression.
+- [x] T046 [P] Integration role grant/revoke impacts event creation permission.
+- [x] T047 [P] Integration metrics access control (global vs event-level).
 
 ## Phase 3.3: Core Domain Models (Entity Implementations)
 
