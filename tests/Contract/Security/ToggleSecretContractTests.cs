@@ -14,7 +14,11 @@ namespace Contract.Security
         [Fact]
         public async Task PostToggleSecretShouldReturnOk()
         {
-            var response = await Client.PostAsJsonAsync("/api/events/dummy-id/secret/toggle", new { enabled = true, bypassApproval = true });
+            var create = await Client.PostAsJsonAsync("/api/events", new { name = "Secret Toggle" });
+            _ = create.StatusCode.Should().Be(HttpStatusCode.Created);
+            var created = await create.Content.ReadFromJsonAsync<EventCreatedPayload>();
+            _ = created.Should().NotBeNull();
+            var response = await Client.PostAsJsonAsync($"/api/events/{created!.EventId}/secret/toggle", new { enabled = true, bypassApproval = true });
             _ = response.StatusCode.Should().Be(HttpStatusCode.OK);
         }
     }

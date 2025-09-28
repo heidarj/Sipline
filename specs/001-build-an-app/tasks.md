@@ -126,20 +126,20 @@ SignalR Hub (/hubs/event) Events:
 
 ## Phase 3.3: Core Domain Models (Entity Implementations)
 
-- [ ] T048 [P] Domain entity Event (states, reopen/close, mode switch invariants) in `src/Domain/Events/Event.cs`.
-- [ ] T049 [P] Domain entity Beer in `src/Domain/Beers/Beer.cs`.
-- [ ] T050 [P] Domain entity LineupItem with soft delete in `src/Domain/Lineup/LineupItem.cs`.
-- [ ] T051 [P] Domain entity Rating with edit revision logic in `src/Domain/Ratings/Rating.cs`.
-- [ ] T052 [P] Domain entity Participant in `src/Domain/Participants/Participant.cs`.
-- [ ] T053 [P] Domain entity PreferenceProfile in `src/Domain/Participants/PreferenceProfile.cs`.
-- [ ] T054 [P] Domain entity HighlightAggregate in `src/Domain/Aggregates/HighlightAggregate.cs`.
-- [ ] T055 [P] Domain entity RecapSnapshot in `src/Domain/Recap/RecapSnapshot.cs`.
-- [ ] T056 [P] Domain entity InviteToken in `src/Domain/Invites/InviteToken.cs`.
-- [ ] T057 [P] Domain entity EventInvite in `src/Domain/Invites/EventInvite.cs`.
-- [ ] T058 [P] Domain entity UserEventRole in `src/Domain/Roles/UserEventRole.cs`.
-- [ ] T059 [P] Domain entity RoleAssignment in `src/Domain/Roles/RoleAssignment.cs`.
-- [ ] T060 [P] Domain entity InstanceConfig in `src/Domain/Config/InstanceConfig.cs`.
-- [ ] T061 [P] Domain entity ActivityLog entry types in `src/Domain/Audit/ActivityLogEntry.cs`.
+- [X] T048 [P] Domain entity Event (states, reopen/close, mode switch invariants) in `src/Domain/Events/Event.cs`.
+- [X] T049 [P] Domain entity Beer in `src/Domain/Beers/Beer.cs`.
+- [X] T050 [P] Domain entity LineupItem with soft delete in `src/Domain/Lineup/LineupItem.cs`.
+- [X] T051 [P] Domain entity Rating with edit revision logic in `src/Domain/Ratings/Rating.cs`.
+- [X] T052 [P] Domain entity Participant in `src/Domain/Participants/Participant.cs`.
+- [X] T053 [P] Domain entity PreferenceProfile in `src/Domain/Participants/PreferenceProfile.cs`.
+- [X] T054 [P] Domain entity HighlightAggregate in `src/Domain/Aggregates/HighlightAggregate.cs`.
+- [X] T055 [P] Domain entity RecapSnapshot in `src/Domain/Recap/RecapSnapshot.cs`.
+- [X] T056 [P] Domain entity InviteToken in `src/Domain/Invites/InviteToken.cs`.
+- [X] T057 [P] Domain entity EventInvite in `src/Domain/Invites/EventInvite.cs`.
+- [X] T058 [P] Domain entity UserEventRole in `src/Domain/Roles/UserEventRole.cs`.
+- [X] T059 [P] Domain entity RoleAssignment in `src/Domain/Roles/RoleAssignment.cs`.
+- [X] T060 [P] Domain entity InstanceConfig in `src/Domain/Config/InstanceConfig.cs`.
+- [X] T061 [P] Domain entity ActivityLog entry types in `src/Domain/Audit/ActivityLogEntry.cs`.
 
 ## Phase 3.4: Application Services & Value Objects
 
@@ -156,9 +156,9 @@ SignalR Hub (/hubs/event) Events:
 
 ## Phase 3.5: Infrastructure (Persistence, Real-Time, Telemetry)
 
-- [ ] T072 Cosmos DB client factory + configuration `src/Infrastructure/Cosmos/CosmosClientFactory.cs`.
-- [ ] T073 EF Core DbContext (limited entities) `src/Infrastructure/Persistence/AppDbContext.cs` (Events, Beers basic CRUD) with Cosmos provider.
-- [ ] T074 Repository implementations (EventRepository, RatingRepository, LineupRepository, InviteRepository) `src/Infrastructure/Repositories/*.cs`.
+- [X] T072 Cosmos DB client factory + configuration `src/Infrastructure/Cosmos/CosmosClientFactory.cs`.
+- [X] T073 EF Core DbContext (limited entities) `src/Infrastructure/Persistence/AppDbContext.cs` (Events, Beers basic CRUD) with Cosmos provider.
+- [X] T074 Repository implementations (EventRepository, RatingRepository, LineupRepository, InviteRepository) `src/Infrastructure/Repositories/*.cs`.
 - [ ] T075 Change feed processor host (aggregation + recap projection) `src/Infrastructure/ChangeFeed/ChangeFeedHost.cs`.
 - [ ] T076 Aggregation projection worker to update HighlightAggregate & Recap working docs `src/Infrastructure/ChangeFeed/AggregationProjector.cs`.
 - [ ] T077 Telemetry configuration (AI + OTel dual) `src/Infrastructure/Telemetry/TelemetryConfig.cs`.

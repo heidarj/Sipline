@@ -184,6 +184,30 @@ app.MapPost("/api/events/{eventId}/join", (string eventId, JoinRequest req) =>
     return Results.BadRequest();
 });
 
+// T101: POST /api/events/{eventId}/secret/regenerate
+app.MapPost("/api/events/{eventId}/secret/regenerate", (string eventId) =>
+{
+    if (!InMemoryEvents.TryGet(eventId, out var evt))
+    {
+        return Results.NotFound();
+    }
+    var old = evt.Secret;
+    evt.Secret = Guid.NewGuid().ToString("n")[..6].ToUpperInvariant();
+    return Results.Ok(new { eventId = evt.Id, previous = old, current = evt.Secret });
+});
+
+// T102: POST /api/events/{eventId}/secret/toggle { enabled, bypassApproval }
+app.MapPost("/api/events/{eventId}/secret/toggle", (string eventId, ToggleSecretRequest req) =>
+{
+    if (!InMemoryEvents.TryGet(eventId, out var evt))
+    {
+        return Results.NotFound();
+    }
+    evt.SecretEnabled = req.Enabled;
+    evt.SecretBypassApproval = req.BypassApproval;
+    return Results.Ok(new { eventId = evt.Id, evt.SecretEnabled, evt.SecretBypassApproval });
+});
+
 app.Run();
 
 // Supporting temporary types placed after top-level statements (allowed)
@@ -242,6 +266,8 @@ internal sealed record EventRecord(string Id, string Name, string Status, DateTi
     public string Secret { get; set; } = Guid.NewGuid().ToString("n")[..6].ToUpperInvariant();
     public int JoinedCount { get; set; }
     public int FailedJoinAttempts { get; set; }
+    public bool SecretEnabled { get; set; } = true;
+    public bool SecretBypassApproval { get; set; }
 }
 internal sealed record BeerRecord(string BeerId, string Name, string? ExternalId);
 internal sealed record CreateEventRequest(string? Name);
@@ -250,6 +276,7 @@ internal sealed record SubmitRatingRequest(string BeerId, int Score);
 internal sealed record UpdateRatingRequest(int Score);
 internal sealed record ChangeModeRequest(string Mode);
 internal sealed record JoinRequest(string? Secret);
+internal sealed record ToggleSecretRequest(bool Enabled, bool BypassApproval);
 internal sealed class RatingRecord(string RatingId, string BeerId, int Score)
 {
     public string RatingId { get; } = RatingId;
