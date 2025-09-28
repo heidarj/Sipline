@@ -164,6 +164,88 @@ This addendum captures fast-evolving areas (framework RC features, architectural
 
 - Policy: Security & compatibility updates auto-reviewed weekly; RC-specific updates require manual research note appended to this document with diff summary & migration risk rating (Low/Med/High).
 
+### 13.13 Evidence Updates (Doc Fetch 2025-09-28 Second Pass)
+
+This subsection records distilled findings from the additional authoritative documentation fetch (render modes, EF Core 10 breaking changes, Cosmos change feed processor, OpenTelemetry, Microsoft Identity Web). Items with remaining gaps are explicitly flagged.
+
+#### A. Blazor Render Modes (Supports R-001)
+
+- Authoritative guidance confirms per-component `@rendermode` control; allowed sibling heterogeneity (InteractiveServer + InteractiveWebAssembly) but prohibition on switching to a different interactive mode in a child (cannot nest WebAssembly under Server or vice versa).
+- Default (no assignment) = Static SSR (non-interactive). Static SSR pages can be mixed into an otherwise interactive app via `[ExcludeFromInteractiveRouting]` and dynamic selection of `PageRenderMode`.
+- Parameters passed from static parent to interactive child must be JSON serializable (no RenderFragment / child content). Implication: Keep shared interactive leaf components free of non-serializable parameters when planning any static/interactive split.
+- Auto mode prefers existing interactive runtime to avoid dual runtimes/state; thus early decision to start purely InteractiveServer remains lowest complexity for MVP.
+- Action: For candidate later optimization (Recap static SSR) we must avoid passing RenderFragments into recap component if it could be statically rendered.
+
+#### B. OpenTelemetry + Service Defaults (Supports R-004)
+
+- .NET guidance: Service Defaults project template encapsulates baseline OTel setup (logs, metrics, traces) + OTLP exporter; can be referenced without adopting full .NET Aspire orchestration.
+- Recommended layering: Use OTel APIs (ActivitySource, Meter, ILogger) natively; export to OTLP (Aspire dashboard local) and Application Insights (via AI exporter) ensuring no duplicate custom events.
+- Plan: Implement wrapper TelemetryConfigurator that (a) registers ActivitySource name per bounded context ("Sipline.Core"), (b) configures Resource attributes (service.name=Sipline, deployment.env), (c) conditionally registers AI exporter when AI connection string present.
+- Duplication Avoidance: Custom FR-coded events continue via structured logs (ILogger) rather than separate AI TrackEvent calls when OTel route is active. Fallback path retains AI SDK only if OTel disabled.
+
+#### C. Cosmos Change Feed Processor (Supports R-003, R-005, R-008 linkage)
+
+- Components: Monitored container, Lease container, Compute instances (with distinct instance names), Delegate.
+- Delivery Semantics: At-least-once; unhandled exceptions in delegate cause batch re-dispatch until success; must implement idempotent projection logic (e.g., upsert aggregate with optimistic concurrency on version or recompute from delta set).
+- Scaling: Leases distributed evenly; dynamic scaling automatically rebalances as physical partitions increase. Number of instances should not exceed leases.
+- Lease Poll Internals (default): Acquire every 17s, Renewal every 13s, Expiration 60s. Tuning to lower values accelerates failover but increases RU on lease container; keep defaults initially, capture metrics before altering.
+- RU Considerations: Both monitored reads and lease container operations consume RUs; ensure monitored container has headroom (avoid frequent throttling that would introduce recap delay). Provision separate throughput (or autoscale) for lease container if high contention emerges.
+- Start Options: Can specify `WithStartTime` for point-in-time or full-history (DateTime.MinValue) only for latest-version mode. Our aggregator should always start from beginning for first deployment to populate historical trending buffer; subsequent restarts rely on leases.
+- Hosting: Acceptable to run as ASP.NET Core hosted background service; keep processor builder in dedicated hosted service with graceful shutdown awaiting StopAsync.
+- Action: Projection handler must log RU charge and latency (context.Headers.RequestCharge, Diagnostics) for performance monitoring & to feed future scaling decisions (FR‑050 alignment).
+
+#### D. EF Core 10 Breaking Changes (Supports R-008, indirectly R-003)
+
+- Reviewed EF Core 10 (RC) breaking changes page; majority changes enumerated relate to SQL Server JSON type adoption, ExecuteUpdate signature simplification, and SQLite DateTimeOffset handling; no Cosmos provider-specific breaking change listed on fetched page (gap: need provider-specific release notes once published).
+- Implication: Current hybrid approach (EF Core Cosmos provider + direct SDK) risk centers on serialization & LINQ translation parity rather than explicit listed breaking change.
+- Action Items:
+  1. Pin EF Core packages to the 10.x RC used in matrix; rerun parity serialization smoke test after each RC increment.
+  2. Record any provider-specific notes in a future subsection once official provider notes are published.
+- Risk Level (provisional): Medium (unknown provider deltas). Mitigation remains repository façade tests.
+
+#### E. Microsoft Identity Web Compatibility (.NET 10 RC) (Supports R-009)
+
+- Supported platforms list includes ".NET 6+"; implies forward compatibility with .NET 10 RC barring transient package dependency lags.
+- Strategy: Use latest stable Microsoft.Identity.Web matching RC; add matrix job for .NET 8 to ensure fallback viability. If build breaks under RC, pin to previous minor and open R-009 addendum with exact failure trace.
+- No explicit RC caveats documented in fetched page; actual compatibility validated only after first build (Task T0xx). Add build step early.
+
+#### F. SignalR Service Limits (Supports R-006) – GAP
+
+- Attempts to fetch Azure SignalR limits & scale concept pages returned 404 (likely updated URLs or pending doc restructure). Unable to cite authoritative numeric thresholds for concurrent connections, messages/min, or negotiated unit scaling.
+- Interim Approach: Empirical baseline test before Azure offload: Load test local Blazor Server handling 150 → 500 concurrent circuits measuring server CPU, memory per connection, and average hub broadcast latency. Adoption trigger definition (tentative, pending doc): offload when (a) memory per connection * projected peak > 70% of target SKU memory or (b) p95 broadcast latency > 1s under sustained 5‑minute test.
+- TODO: Re-fetch official limits page; insert authoritative rule and replace empirical placeholder. Task R-006 remains OPEN.
+
+#### G. Dynamic PGO / Profile-Guided Optimization (Supports R-010) – PARTIAL
+
+- Direct PGO documentation URLs returned 404 (likely restructured). Known (from prior .NET announcements) that dynamic PGO & tiered compilation improvements reduce steady-state CPU and can optimize hot paths automatically.
+- Interim Plan: Enable default Tiered + Dynamic PGO (expected default in RC) and capture rating submit micro-benchmark after 2 warm iterations vs cold start. If docs appear, add recommended environment variables or MSBuild properties for explicit enabling/diagnostics.
+- TODO: Insert official link & guidance once pages republished (R-010 remains PARTIAL until link added + benchmark performed).
+
+#### H. Consolidated Research Task Status Delta
+
+| ID | Status (2025-09-28) | Evidence Source | Next Action |
+|----|---------------------|-----------------|-------------|
+| R-001 | PARTIAL → EVIDENCE CAPTURED | Blazor render modes doc | Draft component mode candidate list & note serialization constraint |
+| R-002 | UNCHANGED (OPEN) | Pending SignalR guidance fetch | Run latency experiment after hub scaffold |
+| R-003 | PARTIAL (parity still unverified) | Change feed + prior Cosmos docs | Implement serialization parity test harness (Task T0xx) |
+| R-004 | PARTIAL → EVIDENCE CAPTURED | OTel observability doc | Implement TelemetryConfigurator & dual exporter guard |
+| R-005 | NEW EVIDENCE | Change feed processor doc | Add lease/lag metrics + idempotent projection design note |
+| R-006 | NO PROGRESS (DOC GAP) | Limits page 404 | Re-attempt fetch; run empirical load baseline |
+| R-007 | UNCHANGED (OPEN) | Aspire overview 404 (not yet refetched) | Fetch updated Aspire production guidance later |
+| R-008 | PARTIAL (no provider-specific list) | EF Core 10 breaking changes | Add provider parity test & monitor RC notes |
+| R-009 | PARTIAL → EVIDENCE CAPTURED | Microsoft Identity Web doc | Execute build matrix to validate practically |
+| R-010 | PARTIAL (doc gap) | Prior release knowledge | Add benchmark + doc link when available |
+
+Legend: "EVIDENCE CAPTURED" = authoritative doc incorporated; "PARTIAL" = some evidence but validation or source gap remains; "OPEN" = no new evidence this pass.
+
+#### I. Immediate Follow-ups Logged
+
+- Add serialization parity test harness early (before broad domain implementation) to limit refactor scope if divergence found.
+- Schedule re-fetch attempt for SignalR limits & dynamic PGO docs (automate doc URL watch or manual weekly check).
+- Insert TelemetryConfigurator skeleton prior to implementing endpoints to ensure FR event naming consistency from start.
+
+No new blocking issues discovered; only unresolved numeric thresholds (SignalR) and missing dynamic PGO formal doc references remain.
+
 ## 14. Version & Upgrade Strategy Summary
 
 | Component | Initial Target | Fallback | Rationale | Review Cadence |
