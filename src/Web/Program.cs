@@ -44,6 +44,22 @@ app.MapPost("/api/events/{eventId}/ratings", (string eventId, SubmitRatingReques
     return Results.Created($"/api/events/{eventId}/ratings/{rating.RatingId}", new { ratingId = rating.RatingId, rating.BeerId, rating.Score });
 });
 
+// T089 early: PUT /api/events/{eventId}/ratings/{ratingId}
+app.MapPut("/api/events/{eventId}/ratings/{ratingId}", (string eventId, string ratingId, UpdateRatingRequest req) =>
+{
+    if (!InMemoryEvents.TryGet(eventId, out var evt))
+    {
+        return Results.NotFound();
+    }
+    var rating = evt.Ratings.FirstOrDefault(r => r.RatingId == ratingId);
+    if (rating is null)
+    {
+        return Results.NotFound();
+    }
+    rating.Score = req.Score;
+    return Results.Ok(new { ratingId = rating.RatingId, rating.BeerId, rating.Score });
+});
+
 app.Run();
 
 // Supporting temporary types placed after top-level statements (allowed)
@@ -101,6 +117,7 @@ internal sealed record BeerRecord(string BeerId, string Name, string? ExternalId
 internal sealed record CreateEventRequest(string? Name);
 internal sealed record AddBeerRequest(string? Name, string? ExternalId);
 internal sealed record SubmitRatingRequest(string BeerId, int Score);
+internal sealed record UpdateRatingRequest(int Score);
 internal sealed class RatingRecord(string RatingId, string BeerId, int Score)
 {
     public string RatingId { get; } = RatingId;
