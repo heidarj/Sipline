@@ -1,25 +1,21 @@
-using System.Net.Http.Json;
+// Copyright (c) 2025 Sipline Contributors
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Hosting;
 using Xunit;
 
-namespace Contract.Infrastructure;
-
-public abstract class ContractTestBase : IClassFixture<WebAppFactory>
+namespace Contract.Infrastructure
 {
-    protected readonly HttpClient Client;
-
-    protected ContractTestBase(WebAppFactory factory)
+    public abstract class ContractTestBase(WebAppFactory factory) : IClassFixture<WebAppFactory>
     {
-        Client = factory.CreateClient();
+        protected HttpClient Client { get; } = factory.CreateClient();
     }
-}
 
-public class WebAppFactory : WebApplicationFactory<Program>
-{
-    protected override IHost CreateHost(IHostBuilder builder)
+    public class WebAppFactory : WebApplicationFactory<Program>
     {
-        // Customize DI for tests later (in-memory stores, fakes, etc.)
-        return base.CreateHost(builder);
+        protected override IHost CreateHost(IHostBuilder builder)
+        {
+            // Customize DI for tests later (in-memory stores, fakes, etc.)
+            return base.CreateHost(builder);
+        }
     }
 }

@@ -1,0 +1,380 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="8914a3ca-b848-44c5-ac67-d8f9ebb53bcf" name="heida@DESKTOP 2025-09-28 01:52:25" runUser="DESKTOP\heida" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2025-09-28T01:52:25.0690997+00:00" queuing="2025-09-28T01:52:25.0691006+00:00" start="2025-09-28T01:52:23.2193843+00:00" finish="2025-09-28T01:52:25.0920646+00:00" />
+  <TestSettings name="default" id="98a943e2-d8e6-4ea3-820f-6b1694c56d45">
+    <Deployment runDeploymentRoot="heida_DESKTOP_2025-09-28_01_52_25" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f74c1351-5c0f-4c9f-80c3-4dd52ea7dc01" testId="c55bf8bd-3fde-7236-ee47-eb8020e4e90c" testName="Contract.Events.CloseEventContractTests.CloseEventShouldReturnOk" computerName="DESKTOP" duration="00:00:00.9392219" startTime="2025-09-28T01:52:24.8878612+00:00" endTime="2025-09-28T01:52:24.8878613+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f74c1351-5c0f-4c9f-80c3-4dd52ea7dc01">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected _ = create.StatusCode to be HttpStatusCode.Created {value: 201}, but found HttpStatusCode.NotImplemented {value: 501}.</Message>
+          <StackTrace>   at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+   at Contract.Events.CloseEventContractTests.CloseEventShouldReturnOk() in C:\Users\heida\source\Sipline\tests\Contract\Events\CloseEventContractTests.cs:line 19&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="371b378f-a6af-4afc-813c-c03b55623f5e" testId="92c5c884-6ca9-6405-0557-e85219777a48" testName="Contract.Events.CreateEventContractTests.PostEventsShouldReturnCreated" computerName="DESKTOP" duration="00:00:00.9391311" startTime="2025-09-28T01:52:24.8893711+00:00" endTime="2025-09-28T01:52:24.8893713+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="371b378f-a6af-4afc-813c-c03b55623f5e">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected _ = status to be HttpStatusCode.Created {value: 201} because endpoint must return 201 (currently placeholder 501 expected to fail), but found HttpStatusCode.NotImplemented {value: 501}.</Message>
+          <StackTrace>   at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+   at Contract.Events.CreateEventContractTests.PostEventsShouldReturnCreated() in C:\Users\heida\source\Sipline\tests\Contract\Events\CreateEventContractTests.cs:line 21&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f466d469-9578-4d6a-9176-a5e7db41d2c7" testId="de8a2f1e-9c0f-85c4-d80f-d646e8183cd7" testName="Contract.Events.RecapContractTests.GetRecapShouldReturnOk" computerName="DESKTOP" duration="00:00:00.9392153" startTime="2025-09-28T01:52:24.8838104+00:00" endTime="2025-09-28T01:52:24.8838106+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f466d469-9578-4d6a-9176-a5e7db41d2c7">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected _ = create.StatusCode to be HttpStatusCode.Created {value: 201}, but found HttpStatusCode.NotImplemented {value: 501}.</Message>
+          <StackTrace>   at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+   at Contract.Events.RecapContractTests.GetRecapShouldReturnOk() in C:\Users\heida\source\Sipline\tests\Contract\Events\RecapContractTests.cs:line 19&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="53629c16-6189-4178-9ba9-7a37581926b5" testId="391a3936-e429-7d34-9dfb-d7f7f90d08e4" testName="Contract.Ratings.EditRatingContractTests.PutRatingShouldReturnOk" computerName="DESKTOP" duration="00:00:00.9391850" startTime="2025-09-28T01:52:24.8793698+00:00" endTime="2025-09-28T01:52:24.8793701+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="53629c16-6189-4178-9ba9-7a37581926b5">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected _ = create.StatusCode to be HttpStatusCode.Created {value: 201}, but found HttpStatusCode.NotImplemented {value: 501}.</Message>
+          <StackTrace>   at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+   at Contract.Ratings.EditRatingContractTests.PutRatingShouldReturnOk() in C:\Users\heida\source\Sipline\tests\Contract\Ratings\EditRatingContractTests.cs:line 19&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="74fbcd4d-fe9a-4fa8-b47a-3244caa88b22" testId="a770eda0-1417-cc63-ec05-1e131687f86e" testName="Contract.Ratings.SubmitRatingContractTests.PostRatingShouldReturnCreated" computerName="DESKTOP" duration="00:00:00.9391789" startTime="2025-09-28T01:52:24.8869645+00:00" endTime="2025-09-28T01:52:24.8869646+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="74fbcd4d-fe9a-4fa8-b47a-3244caa88b22">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected _ = create.StatusCode to be HttpStatusCode.Created {value: 201}, but found HttpStatusCode.NotImplemented {value: 501}.</Message>
+          <StackTrace>   at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+   at Contract.Ratings.SubmitRatingContractTests.PostRatingShouldReturnCreated() in C:\Users\heida\source\Sipline\tests\Contract\Ratings\SubmitRatingContractTests.cs:line 19&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fee2b22f-1940-4be1-a2d2-d0f6ff6d2c8d" testId="2eb41feb-0b43-ecb0-e89e-8e59db6ea5a6" testName="Contract.Events.GetEventContractTests.GetEventShouldReturnOk" computerName="DESKTOP" duration="00:00:00.9391602" startTime="2025-09-28T01:52:24.8858395+00:00" endTime="2025-09-28T01:52:24.8858396+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fee2b22f-1940-4be1-a2d2-d0f6ff6d2c8d">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected _ = create.StatusCode to be HttpStatusCode.Created {value: 201}, but found HttpStatusCode.NotImplemented {value: 501}.</Message>
+          <StackTrace>   at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+   at Contract.Events.GetEventContractTests.GetEventShouldReturnOk() in C:\Users\heida\source\Sipline\tests\Contract\Events\GetEventContractTests.cs:line 20&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="23d7c256-5ea8-4af3-ad60-a24ad2f2b3a5" testId="08990f48-9c19-373d-72ad-39632e9d76a7" testName="Contract.Events.ReopenEventContractTests.ReopenEventShouldReturnOk" computerName="DESKTOP" duration="00:00:00.9391208" startTime="2025-09-28T01:52:24.8848779+00:00" endTime="2025-09-28T01:52:24.8848781+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="23d7c256-5ea8-4af3-ad60-a24ad2f2b3a5">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected _ = create.StatusCode to be HttpStatusCode.Created {value: 201}, but found HttpStatusCode.NotImplemented {value: 501}.</Message>
+          <StackTrace>   at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+   at Contract.Events.ReopenEventContractTests.ReopenEventShouldReturnOk() in C:\Users\heida\source\Sipline\tests\Contract\Events\ReopenEventContractTests.cs:line 19&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="212fe597-e11e-45b4-adab-f93b8de4dcd7" testId="816ef8c5-774d-69e2-824f-5f5475e3283f" testName="Contract.Lineup.AddBeerContractTests.PostBeerShouldReturnCreated" computerName="DESKTOP" duration="00:00:00.9390914" startTime="2025-09-28T01:52:24.8820021+00:00" endTime="2025-09-28T01:52:24.8820025+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="212fe597-e11e-45b4-adab-f93b8de4dcd7">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected _ = create.StatusCode to be HttpStatusCode.Created {value: 201}, but found HttpStatusCode.NotImplemented {value: 501}.</Message>
+          <StackTrace>   at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+   at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+   at Contract.Lineup.AddBeerContractTests.PostBeerShouldReturnCreated() in C:\Users\heida\source\Sipline\tests\Contract\Lineup\AddBeerContractTests.cs:line 19&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c06d899f-5929-4dcc-9adf-1dc55bda15b2" testId="2fb5440f-20ae-7647-6dfe-312431661137" testName="Contract.UnitTest1.Test1" computerName="DESKTOP" duration="00:00:00.0038710" startTime="2025-09-28T01:52:23.9369648+00:00" endTime="2025-09-28T01:52:23.9370095+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c06d899f-5929-4dcc-9adf-1dc55bda15b2" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Contract.Lineup.AddBeerContractTests.PostBeerShouldReturnCreated" storage="c:\users\heida\source\sipline\tests\contract\bin\debug\net10.0\contract.dll" id="816ef8c5-774d-69e2-824f-5f5475e3283f">
+      <Execution id="212fe597-e11e-45b4-adab-f93b8de4dcd7" />
+      <TestMethod codeBase="C:\Users\heida\source\Sipline\tests\Contract\bin\Debug\net10.0\Contract.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Contract.Lineup.AddBeerContractTests" name="PostBeerShouldReturnCreated" />
+    </UnitTest>
+    <UnitTest name="Contract.Events.RecapContractTests.GetRecapShouldReturnOk" storage="c:\users\heida\source\sipline\tests\contract\bin\debug\net10.0\contract.dll" id="de8a2f1e-9c0f-85c4-d80f-d646e8183cd7">
+      <Execution id="f466d469-9578-4d6a-9176-a5e7db41d2c7" />
+      <TestMethod codeBase="C:\Users\heida\source\Sipline\tests\Contract\bin\Debug\net10.0\Contract.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Contract.Events.RecapContractTests" name="GetRecapShouldReturnOk" />
+    </UnitTest>
+    <UnitTest name="Contract.Events.ReopenEventContractTests.ReopenEventShouldReturnOk" storage="c:\users\heida\source\sipline\tests\contract\bin\debug\net10.0\contract.dll" id="08990f48-9c19-373d-72ad-39632e9d76a7">
+      <Execution id="23d7c256-5ea8-4af3-ad60-a24ad2f2b3a5" />
+      <TestMethod codeBase="C:\Users\heida\source\Sipline\tests\Contract\bin\Debug\net10.0\Contract.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Contract.Events.ReopenEventContractTests" name="ReopenEventShouldReturnOk" />
+    </UnitTest>
+    <UnitTest name="Contract.Events.CreateEventContractTests.PostEventsShouldReturnCreated" storage="c:\users\heida\source\sipline\tests\contract\bin\debug\net10.0\contract.dll" id="92c5c884-6ca9-6405-0557-e85219777a48">
+      <Execution id="371b378f-a6af-4afc-813c-c03b55623f5e" />
+      <TestMethod codeBase="C:\Users\heida\source\Sipline\tests\Contract\bin\Debug\net10.0\Contract.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Contract.Events.CreateEventContractTests" name="PostEventsShouldReturnCreated" />
+    </UnitTest>
+    <UnitTest name="Contract.UnitTest1.Test1" storage="c:\users\heida\source\sipline\tests\contract\bin\debug\net10.0\contract.dll" id="2fb5440f-20ae-7647-6dfe-312431661137">
+      <Execution id="c06d899f-5929-4dcc-9adf-1dc55bda15b2" />
+      <TestMethod codeBase="C:\Users\heida\source\Sipline\tests\Contract\bin\Debug\net10.0\Contract.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Contract.UnitTest1" name="Test1" />
+    </UnitTest>
+    <UnitTest name="Contract.Events.CloseEventContractTests.CloseEventShouldReturnOk" storage="c:\users\heida\source\sipline\tests\contract\bin\debug\net10.0\contract.dll" id="c55bf8bd-3fde-7236-ee47-eb8020e4e90c">
+      <Execution id="f74c1351-5c0f-4c9f-80c3-4dd52ea7dc01" />
+      <TestMethod codeBase="C:\Users\heida\source\Sipline\tests\Contract\bin\Debug\net10.0\Contract.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Contract.Events.CloseEventContractTests" name="CloseEventShouldReturnOk" />
+    </UnitTest>
+    <UnitTest name="Contract.Events.GetEventContractTests.GetEventShouldReturnOk" storage="c:\users\heida\source\sipline\tests\contract\bin\debug\net10.0\contract.dll" id="2eb41feb-0b43-ecb0-e89e-8e59db6ea5a6">
+      <Execution id="fee2b22f-1940-4be1-a2d2-d0f6ff6d2c8d" />
+      <TestMethod codeBase="C:\Users\heida\source\Sipline\tests\Contract\bin\Debug\net10.0\Contract.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Contract.Events.GetEventContractTests" name="GetEventShouldReturnOk" />
+    </UnitTest>
+    <UnitTest name="Contract.Ratings.SubmitRatingContractTests.PostRatingShouldReturnCreated" storage="c:\users\heida\source\sipline\tests\contract\bin\debug\net10.0\contract.dll" id="a770eda0-1417-cc63-ec05-1e131687f86e">
+      <Execution id="74fbcd4d-fe9a-4fa8-b47a-3244caa88b22" />
+      <TestMethod codeBase="C:\Users\heida\source\Sipline\tests\Contract\bin\Debug\net10.0\Contract.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Contract.Ratings.SubmitRatingContractTests" name="PostRatingShouldReturnCreated" />
+    </UnitTest>
+    <UnitTest name="Contract.Ratings.EditRatingContractTests.PutRatingShouldReturnOk" storage="c:\users\heida\source\sipline\tests\contract\bin\debug\net10.0\contract.dll" id="391a3936-e429-7d34-9dfb-d7f7f90d08e4">
+      <Execution id="53629c16-6189-4178-9ba9-7a37581926b5" />
+      <TestMethod codeBase="C:\Users\heida\source\Sipline\tests\Contract\bin\Debug\net10.0\Contract.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Contract.Ratings.EditRatingContractTests" name="PutRatingShouldReturnOk" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="c55bf8bd-3fde-7236-ee47-eb8020e4e90c" executionId="f74c1351-5c0f-4c9f-80c3-4dd52ea7dc01" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="92c5c884-6ca9-6405-0557-e85219777a48" executionId="371b378f-a6af-4afc-813c-c03b55623f5e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="de8a2f1e-9c0f-85c4-d80f-d646e8183cd7" executionId="f466d469-9578-4d6a-9176-a5e7db41d2c7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="391a3936-e429-7d34-9dfb-d7f7f90d08e4" executionId="53629c16-6189-4178-9ba9-7a37581926b5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a770eda0-1417-cc63-ec05-1e131687f86e" executionId="74fbcd4d-fe9a-4fa8-b47a-3244caa88b22" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2eb41feb-0b43-ecb0-e89e-8e59db6ea5a6" executionId="fee2b22f-1940-4be1-a2d2-d0f6ff6d2c8d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="08990f48-9c19-373d-72ad-39632e9d76a7" executionId="23d7c256-5ea8-4af3-ad60-a24ad2f2b3a5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="816ef8c5-774d-69e2-824f-5f5475e3283f" executionId="212fe597-e11e-45b4-adab-f93b8de4dcd7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2fb5440f-20ae-7647-6dfe-312431661137" executionId="c06d899f-5929-4dcc-9adf-1dc55bda15b2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="9" executed="9" passed="1" failed="8" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.1+ce9211e970 (64-bit .NET 10.0.0-preview.7.25380.108)&#xD;
+[xUnit.net 00:00:00.10]   Discovering: Contract&#xD;
+[xUnit.net 00:00:00.15]   Discovered:  Contract&#xD;
+[xUnit.net 00:00:00.15]   Starting:    Contract&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\heida\source\Sipline\src\Web&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\heida\source\Sipline\src\Web&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\heida\source\Sipline\src\Web&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\heida\source\Sipline\src\Web&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\heida\source\Sipline\src\Web&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\heida\source\Sipline\src\Web&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\heida\source\Sipline\src\Web&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\heida\source\Sipline\src\Web&#xD;
+[xUnit.net 00:00:01.15]       Expected _ = create.StatusCode to be HttpStatusCode.Created {value: 201}, but found HttpStatusCode.NotImplemented {value: 501}.&#xD;
+[xUnit.net 00:00:01.15]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.15]            at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:01.15]            at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+[xUnit.net 00:00:01.15]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:01.15]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.15]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.15]            at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:01.15]            at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:01.15]         C:\Users\heida\source\Sipline\tests\Contract\Ratings\EditRatingContractTests.cs(19,0): at Contract.Ratings.EditRatingContractTests.PutRatingShouldReturnOk()&#xD;
+[xUnit.net 00:00:01.15]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.16]       Expected _ = create.StatusCode to be HttpStatusCode.Created {value: 201}, but found HttpStatusCode.NotImplemented {value: 501}.&#xD;
+[xUnit.net 00:00:01.16]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:01.16]         C:\Users\heida\source\Sipline\tests\Contract\Lineup\AddBeerContractTests.cs(19,0): at Contract.Lineup.AddBeerContractTests.PostBeerShouldReturnCreated()&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:01.16]         --- End of stack trace from previous location ---&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:01.16]       Expected _ = create.StatusCode to be HttpStatusCode.Created {value: 201}, but found HttpStatusCode.NotImplemented {value: 501}.&#xD;
+[xUnit.net 00:00:01.16]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:01.16]         C:\Users\heida\source\Sipline\tests\Contract\Events\RecapContractTests.cs(19,0): at Contract.Events.RecapContractTests.GetRecapShouldReturnOk()&#xD;
+[xUnit.net 00:00:01.16]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.16]       Expected _ = create.StatusCode to be HttpStatusCode.Created {value: 201}, but found HttpStatusCode.NotImplemented {value: 501}.&#xD;
+[xUnit.net 00:00:01.16]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:01.16]         C:\Users\heida\source\Sipline\tests\Contract\Events\ReopenEventContractTests.cs(19,0): at Contract.Events.ReopenEventContractTests.ReopenEventShouldReturnOk()&#xD;
+[xUnit.net 00:00:01.16]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.16]       Expected _ = create.StatusCode to be HttpStatusCode.Created {value: 201}, but found HttpStatusCode.NotImplemented {value: 501}.&#xD;
+[xUnit.net 00:00:01.16]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:01.16]         C:\Users\heida\source\Sipline\tests\Contract\Events\GetEventContractTests.cs(20,0): at Contract.Events.GetEventContractTests.GetEventShouldReturnOk()&#xD;
+[xUnit.net 00:00:01.16]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.16]       Expected _ = create.StatusCode to be HttpStatusCode.Created {value: 201}, but found HttpStatusCode.NotImplemented {value: 501}.&#xD;
+[xUnit.net 00:00:01.16]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:01.16]         C:\Users\heida\source\Sipline\tests\Contract\Ratings\SubmitRatingContractTests.cs(19,0): at Contract.Ratings.SubmitRatingContractTests.PostRatingShouldReturnCreated()&#xD;
+[xUnit.net 00:00:01.16]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.16]       Expected _ = create.StatusCode to be HttpStatusCode.Created {value: 201}, but found HttpStatusCode.NotImplemented {value: 501}.&#xD;
+[xUnit.net 00:00:01.16]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:01.16]         C:\Users\heida\source\Sipline\tests\Contract\Events\CloseEventContractTests.cs(19,0): at Contract.Events.CloseEventContractTests.CloseEventShouldReturnOk()&#xD;
+[xUnit.net 00:00:01.16]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.16]       Expected _ = status to be HttpStatusCode.Created {value: 201} because endpoint must return 201 (currently placeholder 501 expected to fail), but found HttpStatusCode.NotImplemented {value: 501}.&#xD;
+[xUnit.net 00:00:01.16]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.XUnit2TestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:01.16]            at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:01.16]         C:\Users\heida\source\Sipline\tests\Contract\Events\CreateEventContractTests.cs(21,0): at Contract.Events.CreateEventContractTests.PostEventsShouldReturnCreated()&#xD;
+[xUnit.net 00:00:01.16]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.18]   Finished:    Contract&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP" outcome="Error" timestamp="2025-09-28T01:52:24.8755382+00:00">
+        <Text>[xUnit.net 00:00:01.15]     Contract.Ratings.EditRatingContractTests.PutRatingShouldReturnOk [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP" outcome="Error" timestamp="2025-09-28T01:52:24.8809150+00:00">
+        <Text>[xUnit.net 00:00:01.16]     Contract.Lineup.AddBeerContractTests.PostBeerShouldReturnCreated [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP" outcome="Error" timestamp="2025-09-28T01:52:24.8828834+00:00">
+        <Text>[xUnit.net 00:00:01.16]     Contract.Events.RecapContractTests.GetRecapShouldReturnOk [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP" outcome="Error" timestamp="2025-09-28T01:52:24.8840916+00:00">
+        <Text>[xUnit.net 00:00:01.16]     Contract.Events.ReopenEventContractTests.ReopenEventShouldReturnOk [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP" outcome="Error" timestamp="2025-09-28T01:52:24.8851480+00:00">
+        <Text>[xUnit.net 00:00:01.16]     Contract.Events.GetEventContractTests.GetEventShouldReturnOk [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP" outcome="Error" timestamp="2025-09-28T01:52:24.8861018+00:00">
+        <Text>[xUnit.net 00:00:01.16]     Contract.Ratings.SubmitRatingContractTests.PostRatingShouldReturnCreated [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP" outcome="Error" timestamp="2025-09-28T01:52:24.8872209+00:00">
+        <Text>[xUnit.net 00:00:01.16]     Contract.Events.CloseEventContractTests.CloseEventShouldReturnOk [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP" outcome="Error" timestamp="2025-09-28T01:52:24.8881447+00:00">
+        <Text>[xUnit.net 00:00:01.16]     Contract.Events.CreateEventContractTests.PostEventsShouldReturnCreated [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

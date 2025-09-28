@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="e4af7710-05e6-4351-9bcd-594e8a4ace8c" name="heida@DESKTOP 2025-09-28 01:46:38" runUser="DESKTOP\heida" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2025-09-28T01:46:38.7126774+00:00" queuing="2025-09-28T01:46:38.7126778+00:00" start="2025-09-28T01:46:37.7116794+00:00" finish="2025-09-28T01:46:38.7215634+00:00" />
+  <TestSettings name="default" id="da1ce5ae-c00b-493b-a749-3e58272f6666">
+    <Deployment runDeploymentRoot="heida_DESKTOP_2025-09-28_01_46_38" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="20746089-94c1-412b-add0-b9c33f20e563" testId="a74eec66-3e04-d4c2-acca-2149b3a458ab" testName="Unit.UnitTest1.Test1" computerName="DESKTOP" duration="00:00:00.0036271" startTime="2025-09-28T01:46:38.5555616+00:00" endTime="2025-09-28T01:46:38.5556198+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="20746089-94c1-412b-add0-b9c33f20e563" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Unit.UnitTest1.Test1" storage="c:\users\heida\source\sipline\tests\unit\bin\debug\net10.0\unit.dll" id="a74eec66-3e04-d4c2-acca-2149b3a458ab">
+      <Execution id="20746089-94c1-412b-add0-b9c33f20e563" />
+      <TestMethod codeBase="C:\Users\heida\source\Sipline\tests\Unit\bin\Debug\net10.0\Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Unit.UnitTest1" name="Test1" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a74eec66-3e04-d4c2-acca-2149b3a458ab" executionId="20746089-94c1-412b-add0-b9c33f20e563" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.1+ce9211e970 (64-bit .NET 10.0.0-preview.7.25380.108)&#xD;
+[xUnit.net 00:00:00.12]   Discovering: Unit&#xD;
+[xUnit.net 00:00:00.16]   Discovered:  Unit&#xD;
+[xUnit.net 00:00:00.17]   Starting:    Unit&#xD;
+[xUnit.net 00:00:00.24]   Finished:    Unit&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

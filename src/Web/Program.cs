@@ -1,3 +1,4 @@
+// Copyright (c) 2025 Sipline Contributors
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
