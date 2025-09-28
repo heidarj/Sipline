@@ -98,6 +98,119 @@ Close all unknowns and record evidence‑based decisions before design (Constitu
 - Telemetry retention policy (apply 7‑day ops script placeholder)
 - Event capacity rule (soft warning only)
 
-All required unknowns for MVP are resolved. Proceed to Phase 1.
+## 13. Emerging Platform Considerations (Addendum 2025-09-28)
+
+This addendum captures fast-evolving areas (framework RC features, architectural options) that warrant targeted follow-up before locking the first implementation sprint. They do not block data model or high‑level design but may adjust low‑level wiring and deployment posture.
+
+### 13.1 .NET Runtime Target (.NET 10 RC vs .NET 8 LTS)
+
+- Tentative Decision: Target .NET 10 (Release Candidate) for development to exploit performance and tooling improvements; keep `.global.json` fallback strategy to pin to .NET 8 LTS if RC regressions or blocking package incompatibilities emerge.
+- Rationale: Early adoption surfaces integration issues sooner; performance gains (JIT/PGO refinements) potentially reduce server CPU per rating submission.
+- Risks: RC instability, packages (EF Core Cosmos provider, Microsoft.Identity.Web, Application Insights / OpenTelemetry exporters) might lag.
+- Mitigation: Maintain dual build pipeline matrix (.NET 8 & .NET 10) until GA; gate production deploy on green test matrix.
+
+### 13.2 Blazor Render Modes (Unified Architecture)
+
+- Context: Newer Blazor versions require explicit render modes (Server, WebAssembly, Auto, Static) per component/page.
+- Open Question: Should we leverage a hybrid approach (static prerender + interactive server for real‑time areas) to reduce connection load? Potential to isolate high‑churn rating dashboard to server mode and keep static recap pages prerendered.
+- Interim Approach: Start with pure Server render mode for consistency; enumerate candidate components for `static` or `auto` migration post‑MVP (RecapView, PublicDiscoveryList).
+- Follow-up: Confirm latest guidance on mixing modes without fragmenting auth state.
+
+### 13.3 SignalR Integration in Modern Blazor
+
+- Assumption: Blazor Server internally uses SignalR; additional custom hubs still required for domain events (rating / metrics) vs relying solely on built-in circuit updates.
+- Open Question: New guidance may recommend using streaming components / built-in circuit state instead of separate hub for some scenarios—verify latest recommendations.
+- Mitigation: Keep hub contract minimal & well versioned (`/hubs/event`) so refactor path remains low-cost if guidance changes.
+
+### 13.4 Azure SignalR Service Offload Threshold
+
+- Need to validate current recommended connection/channel thresholds at which to adopt Azure SignalR (cost vs scale). Document empirical baseline with local self-host first.
+
+### 13.5 .NET Aspire (Orchestration & App Composition)
+
+- Potential Value: Simplifies local multi-resource orchestration (Cosmos emulator, dashboard, future queue/worker) & adds standardized health/telemetry dashboards.
+- Current Decision: Defer until a second independent process (e.g., projection worker or background job host) is required; keep code structured (separate Infrastructure services) for low-friction later Aspire adoption.
+- Open Question: Confirm maturity & production recommendations for Aspire + Cosmos + Blazor Server combination at time of initial release.
+
+### 13.6 OpenTelemetry vs Direct Application Insights API
+
+- Direction: Prefer OpenTelemetry (OTel) instrumentation for traces/logs/metrics to future-proof vendor portability.
+- Open Question: Confirm current stability of ASP.NET Core auto-instrumentation & Cosmos DB dependency instrumentation under .NET 10 RC.
+- Interim Plan: Use AI SDK for events where OTel coverage is partial (custom events with FR code dimension), layer OTel export in parallel.
+
+### 13.7 Cosmos DB SDK & EF Core Provider Versioning
+
+- Need to select versions known to work with .NET 10 RC; track any preview releases introducing breaking behavior (e.g., LINQ translation changes or partition key inference updates).
+- Risk: Hybrid direct SDK + EF provider drift (serialization differences). Task: Validate identical casing & partition key usage in a smoke test.
+
+### 13.8 Change Feed Processor Enhancements
+
+- Verify if recent SDK versions add improved lease throughput scaling or filtering that we can leverage to reduce RU cost for large concurrent rating bursts.
+
+### 13.9 Identity Library Compatibility
+
+- Ensure Microsoft.Identity.Web version compatible with .NET 10 RC (fallback define binding redirects or pin to stable if RC mismatch arises).
+
+### 13.10 Performance Engineering Options
+
+- Evaluate enabling dynamic PGO & tiered compilation defaults in .NET 10 to reduce warm-up latency for early event rating bursts.
+- Investigate viability of ReadyToRun or NativeAOT for server: AOT may conflict with reflection-heavy libraries (EF Core, SignalR) → likely not feasible MVP; document explicitly to avoid churn.
+
+### 13.11 Testing Framework Evolution
+
+- Track xUnit roadmap (v3 changes) for potential breaking attribute or output differences; remain on stable major until tooling updates (coverage, runners) confirm parity.
+
+### 13.12 Dependency Update Policy
+
+- Policy: Security & compatibility updates auto-reviewed weekly; RC-specific updates require manual research note appended to this document with diff summary & migration risk rating (Low/Med/High).
+
+## 14. Version & Upgrade Strategy Summary
+
+| Component | Initial Target | Fallback | Rationale | Review Cadence |
+|-----------|----------------|----------|-----------|----------------|
+| .NET SDK  | 10 RC (current) | 8 LTS | Early perf + feature validation | At GA & monthly thereafter |
+| ASP.NET Core / Blazor | 10 RC aligned | 8 LTS | Unified render mode exploration | Same as SDK |
+| EF Core (Cosmos) | Matching 10 RC | Latest stable 8.x | Feature parity check & provider stability | Pre-upgrade test matrix |
+| Cosmos DB .NET SDK | Latest stable 3.x | Prior stable minor | Leverage perf / bulk improvements | Monthly |
+| Microsoft.Identity.Web | Latest compatible | Previous compatible minor | Security & auth correctness | Security patch releases |
+| Application Insights / OTel | OTel stable + AI bridge | AI SDK only | Portability & standards alignment | Quarterly |
+| xUnit | Current stable 2.x | N/A | Tooling stability | Track v3 GA announcement |
+
+Upgrade Flow: (1) Introduce upgrade branch, (2) Expand matrix (old vs new), (3) Run full contract + integration tests + latency micro-bench (rating submit), (4) Promote if no regressions >5% p95.
+
+## 15. Additional Research Task Backlog
+
+These tasks gather authoritative guidance before starting implementation tasks that would lock assumptions.
+
+| ID | Topic | Research Goal | Blocking? | Output Artifact |
+|----|-------|--------------|-----------|-----------------|
+| R-001 | Blazor render modes mix strategy | Validate best practice for combining server & static modes for partial pages | No | Add subsection 13.2 update |
+| R-002 | SignalR guidance .NET 10 | Confirm need for custom hub vs circuit-only updates for event broadcast | No | Hub contract confirmation note |
+| R-003 | Cosmos SDK + EF Core parity | Ensure serialization & partition usage aligned; discover known issues RC | Yes (for prod) | Test matrix summary |
+| R-004 | OTel + AI dual instrumentation | Determine minimal config for traces+logs without duplication | No | Config snippet |
+| R-005 | Change feed scaling limits | Find current throughput recommendations & lease tuning | No | Aggregation tuning appendix |
+| R-006 | Azure SignalR adoption threshold | Document connection/message/sec threshold for offload decision | No | Scale decision rule |
+| R-007 | Aspire readiness | Assess production guidance for Blazor + Cosmos + background worker scenario | No | Adoption decision memo |
+| R-008 | EF Core 10 RC Cosmos provider issues | Gather release notes & known limitations list | Yes (schema design finalization) | Issues table |
+| R-009 | Identity library RC compat | Confirm Microsoft.Identity.Web compatibility matrix for .NET 10 RC | Yes (auth startup) | Compatibility note |
+| R-010 | Dynamic PGO impact | Measure rating endpoint latency diff with dynamic PGO enabled | No | Benchmark table |
+
+Prioritization: Marked YES blocking items must be closed before first production deployment (they do not block code scaffolding & early tests if abstractions stay narrow).
+
+## 16. Immediate Next Steps
+
+1. Create test harness (prototype branch) to validate R-003 & R-008 (serialize same entity through EF provider & direct SDK; compare JSON & partition key headers).
+2. Draft minimal hub vs circuit experiment (R-002) measuring round-trip latency.
+3. Add build matrix (GitHub Actions or Azure DevOps) for .NET 8 & 10 to surface incompatibilities early.
+
+## 17. Adjustment to Previous Conclusion
+
+Previous line stated: “All required unknowns for MVP are resolved.” Updated: Core functional unknowns are resolved; emergent platform versioning & optimization research tasks (R-001…R-010) remain open but are scoped to implementation quality, not feature correctness.
+
+Proceed to Phase 1 with abstractions mindful of potential changes (e.g., keep hub contract isolated, repository facade for Cosmos, instrumentation interface).
+
+-- End Addendum (2025-09-28) --
+
+All core MVP functional unknowns remain resolved. Platform evolution tasks tracked above.
 
 -- End of Phase 0 Research --
