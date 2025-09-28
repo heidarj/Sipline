@@ -60,6 +60,49 @@ app.MapPut("/api/events/{eventId}/ratings/{ratingId}", (string eventId, string r
     return Results.Ok(new { ratingId = rating.RatingId, rating.BeerId, rating.Score });
 });
 
+// T090 minimal: POST /api/events/{eventId}/close
+app.MapPost("/api/events/{eventId}/close", (string eventId) =>
+{
+    if (!InMemoryEvents.TryGet(eventId, out var evt))
+    {
+        return Results.NotFound();
+    }
+    if (evt.Status == "closed")
+    {
+        return Results.Ok(new { eventId = evt.Id, status = evt.Status });
+    }
+    evt.Status = "closed"; // minimal state change
+    return Results.Ok(new { eventId = evt.Id, status = evt.Status });
+});
+
+// T091 minimal: POST /api/events/{eventId}/reopen
+app.MapPost("/api/events/{eventId}/reopen", (string eventId) =>
+{
+    if (!InMemoryEvents.TryGet(eventId, out var evt))
+    {
+        return Results.NotFound();
+    }
+    if (evt.Status != "closed")
+    {
+        return Results.Ok(new { eventId = evt.Id, status = evt.Status });
+    }
+    evt.Status = "draft"; // revert to draft for simplicity
+    return Results.Ok(new { eventId = evt.Id, status = evt.Status });
+});
+
+// T092 minimal: GET /api/events/{eventId}/recap
+app.MapGet("/api/events/{eventId}/recap", (string eventId) =>
+{
+    if (!InMemoryEvents.TryGet(eventId, out var evt))
+    {
+        return Results.NotFound();
+    }
+    // Allow recap even if not closed yet (will tighten later) but include counts
+    var totalBeers = evt.Beers.Count;
+    var avgScore = evt.Ratings.Count == 0 ? 0 : evt.Ratings.Average(r => r.Score);
+    return Results.Ok(new { eventId = evt.Id, status = evt.Status, beers = totalBeers, averageScore = avgScore });
+});
+
 app.Run();
 
 // Supporting temporary types placed after top-level statements (allowed)
@@ -112,6 +155,7 @@ internal static class InMemoryEvents
 internal sealed record EventRecord(string Id, string Name, string Status, DateTimeOffset CreatedAt, string HostId, List<BeerRecord> Beers)
 {
     public List<RatingRecord> Ratings { get; } = [];
+    public string Status { get; set; } = Status; // make status mutable for close/reopen
 }
 internal sealed record BeerRecord(string BeerId, string Name, string? ExternalId);
 internal sealed record CreateEventRequest(string? Name);
