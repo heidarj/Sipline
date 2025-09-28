@@ -29,7 +29,20 @@ app.MapPost("/api/events/{eventId}/beers", (string eventId, AddBeerRequest req) 
     return Results.Created($"/api/events/{eventId}/beers/{beer.BeerId}", new { beerId = beer.BeerId, beer.Name, beer.ExternalId });
 });
 
-app.MapPost("/api/events/{eventId}/ratings", (string eventId) => Results.StatusCode(StatusCodes.Status501NotImplemented));
+// T088 (early slice to satisfy T012): POST /api/events/{eventId}/ratings
+app.MapPost("/api/events/{eventId}/ratings", (string eventId, SubmitRatingRequest req) =>
+{
+    if (!InMemoryEvents.TryGet(eventId, out var evt))
+    {
+        return Results.NotFound();
+    }
+    if (req is null || string.IsNullOrWhiteSpace(req.BeerId))
+    {
+        return Results.BadRequest();
+    }
+    var rating = InMemoryEvents.AddOrUpdateRating(eventId, req.BeerId, req.Score);
+    return Results.Created($"/api/events/{eventId}/ratings/{rating.RatingId}", new { ratingId = rating.RatingId, rating.BeerId, rating.Score });
+});
 
 app.Run();
 
@@ -61,9 +74,36 @@ internal static class InMemoryEvents
         }
         return beer;
     }
+
+    public static RatingRecord AddOrUpdateRating(string eventId, string beerId, int score)
+    {
+        if (!Events.TryGetValue(eventId, out var evt))
+        {
+            throw new InvalidOperationException("Event not found");
+        }
+        var existing = evt.Ratings.FirstOrDefault(r => r.BeerId == beerId);
+        if (existing is not null)
+        {
+            existing.Score = score; // minimal update semantics
+            return existing;
+        }
+        var rating = new RatingRecord(Guid.NewGuid().ToString("n"), beerId, score);
+        evt.Ratings.Add(rating);
+        return rating;
+    }
 }
 
-internal sealed record EventRecord(string Id, string Name, string Status, DateTimeOffset CreatedAt, string HostId, List<BeerRecord> Beers);
+internal sealed record EventRecord(string Id, string Name, string Status, DateTimeOffset CreatedAt, string HostId, List<BeerRecord> Beers)
+{
+    public List<RatingRecord> Ratings { get; } = [];
+}
 internal sealed record BeerRecord(string BeerId, string Name, string? ExternalId);
 internal sealed record CreateEventRequest(string? Name);
 internal sealed record AddBeerRequest(string? Name, string? ExternalId);
+internal sealed record SubmitRatingRequest(string BeerId, int Score);
+internal sealed class RatingRecord(string RatingId, string BeerId, int Score)
+{
+    public string RatingId { get; } = RatingId;
+    public string BeerId { get; } = BeerId;
+    public int Score { get; set; } = Score;
+}
