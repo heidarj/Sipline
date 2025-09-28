@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Fixtures")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6c132a7a3d8aa1100435d10582c23a3054d6bd0e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6855c49596097cbd43e51586ee9c5c890d1fc00a")]
 [assembly: System.Reflection.AssemblyProductAttribute("Fixtures")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Fixtures")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

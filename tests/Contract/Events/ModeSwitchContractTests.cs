@@ -8,16 +8,17 @@ using Xunit;
 namespace Contract.Events
 {
     // T017: POST /api/events/{id}/mode -> 200 & hub mode.switched (later)
-    public class ModeSwitchContractTests : ContractTestBase
+    public class ModeSwitchContractTests(WebAppFactory factory) : ContractTestBase(factory)
     {
-        public ModeSwitchContractTests(WebAppFactory factory) : base(factory) { }
 
         [Fact]
         public async Task PostModeShouldReturnOk()
         {
             var create = await Client.PostAsJsonAsync("/api/events", new { name = "Mode Switch Event" });
             _ = create.StatusCode.Should().Be(HttpStatusCode.Created);
-            var response = await Client.PostAsJsonAsync("/api/events/dummy-id/mode", new { mode = "free" });
+            var payload = await create.Content.ReadFromJsonAsync<EventCreatedPayload>();
+            _ = payload.Should().NotBeNull();
+            var response = await Client.PostAsJsonAsync($"/api/events/{payload!.EventId}/mode", new { mode = "free" });
             _ = response.StatusCode.Should().Be(HttpStatusCode.OK);
         }
     }

@@ -14,7 +14,7 @@ app.MapPost("/api/events", (CreateEventRequest req) =>
 app.MapGet("/api/events/{eventId}", (string eventId) =>
 {
     return InMemoryEvents.TryGet(eventId, out var evt)
-        ? Results.Ok(new { eventId = evt.Id, evt.Name, evt.Status })
+        ? Results.Ok(new { eventId = evt.Id, evt.Name, evt.Status, evt.Mode, evt.Secret, evt.JoinedCount })
         : Results.NotFound();
 });
 
@@ -152,6 +152,38 @@ app.MapGet("/api/events/{eventId}/metrics", (string eventId) =>
     return Results.Ok(new { eventId = evt.Id, beers, ratings, averageScore = avg });
 });
 
+// T098 minimal: POST /api/events/{eventId}/mode { mode }
+app.MapPost("/api/events/{eventId}/mode", (string eventId, ChangeModeRequest req) =>
+{
+    if (!InMemoryEvents.TryGet(eventId, out var evt))
+    {
+        return Results.NotFound();
+    }
+    if (string.IsNullOrWhiteSpace(req.Mode))
+    {
+        return Results.BadRequest();
+    }
+    evt.Mode = req.Mode;
+    return Results.Ok(new { eventId = evt.Id, evt.Mode });
+});
+
+// T099 + T100 minimal: POST /api/events/{eventId}/join { secret }
+app.MapPost("/api/events/{eventId}/join", (string eventId, JoinRequest req) =>
+{
+    if (!InMemoryEvents.TryGet(eventId, out var evt))
+    {
+        return Results.NotFound();
+    }
+    var provided = req.Secret ?? string.Empty;
+    if (string.Equals(provided, evt.Secret, StringComparison.Ordinal))
+    {
+        evt.JoinedCount++;
+        return Results.Ok(new { eventId = evt.Id, admitted = true });
+    }
+    evt.FailedJoinAttempts++;
+    return Results.BadRequest();
+});
+
 app.Run();
 
 // Supporting temporary types placed after top-level statements (allowed)
@@ -206,12 +238,18 @@ internal sealed record EventRecord(string Id, string Name, string Status, DateTi
 {
     public List<RatingRecord> Ratings { get; } = [];
     public string Status { get; set; } = Status; // make status mutable for close/reopen
+    public string Mode { get; set; } = "structured"; // default mode
+    public string Secret { get; set; } = Guid.NewGuid().ToString("n")[..6].ToUpperInvariant();
+    public int JoinedCount { get; set; }
+    public int FailedJoinAttempts { get; set; }
 }
 internal sealed record BeerRecord(string BeerId, string Name, string? ExternalId);
 internal sealed record CreateEventRequest(string? Name);
 internal sealed record AddBeerRequest(string? Name, string? ExternalId);
 internal sealed record SubmitRatingRequest(string BeerId, int Score);
 internal sealed record UpdateRatingRequest(int Score);
+internal sealed record ChangeModeRequest(string Mode);
+internal sealed record JoinRequest(string? Secret);
 internal sealed class RatingRecord(string RatingId, string BeerId, int Score)
 {
     public string RatingId { get; } = RatingId;
